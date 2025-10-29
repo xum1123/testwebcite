@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浓人淡人性格测试 | W经院专一测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary-color: #6a5acd;
+            --secondary-color: #ff7e5f;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: var(--dark-color);
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .test-container {
+            display: none;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(106, 90, 205, 0.1);
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background-color: #5a4cbd;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .result-type {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-description {
+            line-height: 1.8;
+            text-align: left;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .personality-types {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .type-card {
+            width: 45%;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .concentrated {
+            background: linear-gradient(to bottom right, #ffecd2, #fcb69f);
+        }
+
+        .diluted {
+            background: linear-gradient(to bottom right, #a1c4fd, #c2e9fb);
+        }
+
+        .type-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .start-btn {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .restart-btn {
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .type-card {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>浓人淡人性格测试</h1>
+            <div class="subtitle">W经院专一测试 - 探索你的性格浓度</div>
+        </header>
+        
+        <div class="content">
+            <div class="intro" id="intro">
+                <h2>欢迎参加浓人淡人性格测试</h2>
+                <p>本测试基于W经院专一理论，通过一系列问题评估你的性格浓度倾向。</p>
+                <p>浓人：情感丰富，表达直接，精力充沛</p>
+                <p>淡人：情感内敛，表达含蓄，平和宁静</p>
+                <p>测试共10题，大约需要5分钟完成。</p>
+                <button class="start-btn" onclick="startTest()">开始测试</button>
+                
+                <div class="personality-types">
+                    <div class="type-card concentrated">
+                        <div class="type-title">浓人特征</div>
+                        <p>情感丰富，表达直接，精力充沛，社交活跃，决策果断</p>
+                    </div>
+                    <div class="type-card diluted">
+                        <div class="type-title">淡人特征</div>
+                        <p>情感内敛，表达含蓄，平和宁静，喜欢独处，思考深入</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="test-container" id="test-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                
+                <div id="questions-container">
+                    <!-- 问题将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="navigation">
+                    <button id="prev-btn" onclick="prevQuestion()" disabled>上一题</button>
+                    <button id="next-btn" onclick="nextQuestion()">下一题</button>
+                </div>
+            </div>
+            
+            <div class="result-container" id="result-container">
+                <h2 class="result-title">测试结果</h2>
+                <div class="result-type" id="result-type">浓淡适中</div>
+                <div class="result-description" id="result-description">
+                    <!-- 结果描述将通过JavaScript动态生成 -->
+                </div>
+                <button class="restart-btn" onclick="restartTest()">重新测试</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 测试题目
+        const questions = [
+            {
+                text: "在社交场合中，你通常：",
+                options: [
+                    "主动与陌生人交谈，享受社交互动",
+                    "等待他人主动接近，更愿意与熟悉的人交流",
+                    "根据心情决定，有时活跃有时安静",
+                    "尽量避免社交，更喜欢独处"
+                ]
+            },
+            {
+                text: "当面对重要决策时，你倾向于：",
+                options: [
+                    "快速做出决定，相信自己的直觉",
+                    "仔细分析所有选项，权衡利弊后再决定",
+                    "咨询他人意见，但最终自己决定",
+                    "拖延决策，希望问题自行解决"
+                ]
+            },
+            {
+                text: "你的情感表达方式是：",
+                options: [
+                    "直接而强烈，喜怒形于色",
+                    "含蓄内敛，情感不轻易外露",
+                    "对亲近的人开放，对其他人保留",
+                    "情感波动较小，保持平和状态"
+                ]
+            },
+            {
+                text: "在空闲时间，你更喜欢：",
+                options: [
+                    "参加聚会、活动或与人交往",
+                    "独自阅读、思考或从事个人爱好",
+                    "与一两个亲密朋友共度时光",
+                    "根据当天能量水平决定"
+                ]
+            },
+            {
+                text: "面对压力时，你的反应是：",
+                options: [
+                    "立即采取行动解决问题",
+                    "先冷静分析情况，再制定计划",
+                    "寻求他人支持和建议",
+                    "暂时逃避，等待情绪平复"
+                ]
+            },
+            {
+                text: "在团队中，你通常扮演的角色是：",
+                options: [
+                    "领导者，推动项目前进",
+                    "思考者，提供创意和解决方案",
+                    "协调者，促进团队合作",
+                    "执行者，专注于分配的任务"
+                ]
+            },
+            {
+                text: "对于新环境，你的适应方式是：",
+                options: [
+                    "迅速融入，主动探索和尝试",
+                    "观察了解，逐步适应",
+                    "依赖熟悉的人或事物过渡",
+                    "感到不适，需要较长时间适应"
+                ]
+            },
+            {
+                text: "你的沟通风格更接近：",
+                options: [
+                    "直接明了，不拐弯抹角",
+                    "委婉含蓄，考虑对方感受",
+                    "详细解释，确保信息准确",
+                    "简洁精炼，只说必要的话"
+                ]
+            },
+            {
+                text: "当与别人意见不同时，你通常：",
+                options: [
+                    "坚持己见，努力说服对方",
+                    "倾听对方观点，寻求共识",
+                    "保留意见，避免直接冲突",
+                    "认为各有道理，不强求一致"
+                ]
+            },
+            {
+                text: "你如何看待生活中的变化：",
+                options: [
+                    "兴奋期待，喜欢新鲜感",
+                    "谨慎接受，需要时间调整",
+                    "抗拒变化，喜欢稳定规律",
+                    "视情况而定，有些变化欢迎有些抗拒"
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = [];
+        let concentratedScore = 0;
+        let dilutedScore = 0;
+
+        // 初始化测试
+        function initTest() {
+            const questionsContainer = document.getElementById('questions-container');
+            questionsContainer.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                questionElement.style.display = index === 0 ? 'block' : 'none';
+                questionElement.id = `question-${index}`;
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">问题 ${index + 1}/${questions.length}</div>
+                    <div class="question-text">${question.text}</div>
+                    <div class="options">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="option" onclick="selectOption(${index}, ${optIndex})">
+                                <input type="radio" name="question-${index}" id="q${index}-opt${optIndex}">
+                                <label for="q${index}-opt${optIndex}">${option}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                questionsContainer.appendChild(questionElement);
+            });
+            
+            updateProgress();
+        }
+
+        // 开始测试
+        function startTest() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('test-container').style.display = 'block';
+            document.getElementById('result-container').style.display = 'none';
+            
+            initTest();
+        }
+
+        // 选择选项
+        function selectOption(questionIndex, optionIndex) {
+            const questionElement = document.getElementById(`question-${questionIndex}`);
+            const options = questionElement.querySelectorAll('.option');
+            
+            // 移除之前的选择
+            options.forEach(option => {
+                option.classList.remove('selected');
+                option.querySelector('input').checked = false;
+            });
+            
+            // 设置当前选择
+            options[optionIndex].classList.add('selected');
+            options[optionIndex].querySelector('input').checked = true;
+            
+            // 保存答案
+            answers[questionIndex] = optionIndex;
+            
+            // 更新导航按钮状态
+            updateNavigationButtons();
+        }
+
+        // 更新导航按钮状态
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = '查看结果';
+            } else {
+                nextBtn.textContent = '下一题';
+            }
+            
+            // 如果当前问题已回答，启用下一题按钮
+            if (answers[currentQuestion] !== undefined) {
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.disabled = true;
+            }
+        }
+
+        // 下一题
+        function nextQuestion() {
+            if (answers[currentQuestion] === undefined) {
+                alert('请先选择答案');
+                return;
+            }
+            
+            if (currentQuestion < questions.length - 1) {
+                // 隐藏当前问题，显示下一题
+                document.getElementById(`question-${currentQuestion}`).style.display = 'none';
+                currentQuestion++;
+                document.getElementById(`question-${currentQuestion}`).style.display = 'block';
+                
+                updateProgress();
+                updateNavigationButtons();
+            } else {
+                // 最后一题，显示结果
+                calculateResult();
+                showResult();
+            }
+        }
+
+        // 上一题
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                // 隐藏当前问题，显示上一题
+                document.getElementById(`question-${currentQuestion}`).style.display = 'none';
+                currentQuestion--;
+                document.getElementById(`question-${currentQuestion}`).style.display = 'block';
+                
+                updateProgress();
+                updateNavigationButtons();
+            }
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const progress = document.getElementById('progress');
+            const progressPercentage = ((currentQuestion + 1) / questions.length) * 100;
+            progress.style.width = `${progressPercentage}%`;
+        }
+
+        // 计算结果
+        function calculateResult() {
+            concentratedScore = 0;
+            dilutedScore = 0;
+            
+            // 根据答案计算分数
+            answers.forEach((answer, index) => {
+                // 前两个选项倾向于浓人，后两个选项倾向于淡人
+                if (answer === 0 || answer === 1) {
+                    concentratedScore += 2;
+                } else if (answer === 2 || answer === 3) {
+                    dilutedScore += 2;
+                }
+            });
+        }
+
+        // 显示结果
+        function showResult() {
+            document.getElementById('test-container').style.display = 'none';
+            document.getElementById('result-container').style.display = 'block';
+            
+            const resultType = document.getElementById('result-type');
+            const resultDescription = document.getElementById('result-description');
+            
+            const totalScore = concentratedScore + dilutedScore;
+            const concentrationRatio = concentratedScore / totalScore;
+            
+            if (concentrationRatio > 0.7) {
+                resultType.textContent = '浓人';
+                resultType.style.background = 'linear-gradient(to right, #ff7e5f, #feb47b)';
+                resultDescription.innerHTML = `
+                    <p>你是一个典型的"浓人"！你的性格浓度较高，情感丰富，表达直接，精力充沛。</p>
+                    <p><strong>特点：</strong></p>
+                    <ul>
+                        <li>情感丰富且表达直接</li>
+                        <li>社交活跃，善于建立联系</li>
+                        <li>决策果断，行动力强</li>
+                        <li>精力充沛，喜欢挑战</li>
+                        <li>在团队中常扮演领导角色</li>
+                    </ul>
+                    <p><strong>建议：</strong> 适当关注他人的感受，学会在必要时放慢节奏，给自己和他人一些缓冲空间。</p>
+                `;
+            } else if (concentrationRatio < 0.3) {
+                resultType.textContent = '淡人';
+                resultType.style.background = 'linear-gradient(to right, #a1c4fd, #c2e9fb)';
+                resultDescription.innerHTML = `
+                    <p>你是一个典型的"淡人"！你的性格浓度较低，情感内敛，表达含蓄，平和宁静。</p>
+                    <p><strong>特点：</strong></p>
+                    <ul>
+                        <li>情感内敛，不轻易外露</li>
+                        <li>喜欢独处和深度思考</li>
+                        <li>决策谨慎，考虑周全</li>
+                        <li>平和宁静，情绪稳定</li>
+                        <li>在团队中常扮演思考者角色</li>
+                    </ul>
+                    <p><strong>建议：</strong> 适当表达自己的需求和想法，尝试参与更多社交活动，拓展人际网络。</p>
+                `;
+            } else {
+                resultType.textContent = '浓淡适中';
+                resultType.style.background = 'linear-gradient(to right, #6a5acd, #ff7e5f)';
+                resultDescription.innerHTML = `
+                    <p>你的性格浓度适中，兼具"浓人"和"淡人"的特点，能够在不同情境中灵活调整。</p>
+                    <p><strong>特点：</strong></p>
+                    <ul>
+                        <li>情感表达适度，收放自如</li>
+                        <li>社交能力良好，但也享受独处</li>
+                        <li>决策平衡直觉与理性</li>
+                        <li>适应能力强，能在不同环境中游刃有余</li>
+                        <li>在团队中能扮演多种角色</li>
+                    </ul>
+                    <p><strong>建议：</strong> 保持这种平衡，继续发展多方面的能力，同时注意识别自己的能量状态，适时调整。</p>
+                `;
+            }
+            
+            // 添加动画效果
+            resultType.classList.add('fade-in');
+            resultDescription.classList.add('fade-in');
+        }
+
+        // 重新开始测试
+        function restartTest() {
+            currentQuestion = 0;
+            answers = [];
+            concentratedScore = 0;
+            dilutedScore = 0;
+            
+            document.getElementById('result-container').style.display = 'none';
+            document.getElementById('intro').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
